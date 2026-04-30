@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola Dalit - Destrave seu Potencial</title>
+    <link rel="icon" type="image/png" href="images/logo4.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js" defer></script>
+    <style>
+        :root {
+            /* Novas cores baseadas no JSON alterado */
+            --azul-royal: #2D46B9;
+            --laranja: #FF5722;
+            --branco: #FFFFFF;
+            --cinza-fundo: #F5F5F5;
+            --cinza-texto: #555555;
+            --amarelo-detalhe: #FFD700;
+            --rosa-detalhe: #FF4081;
+
+            /* Novo gradiente de fundo externo */
+            --bg-externo: linear-gradient(to top, #4A90E2, #3E4A89);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Sans-serif para corpo/menu */
+            background: var(--bg-externo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: var(--branco);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+            border-radius: 8px;
+            min-height: 650px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            z-index: 10;
+        }
+
+        .logo img {
+            height: 110px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--azul-royal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            color: var(--azul-royal);
+            font-size: 1.1rem;
+        }
+
+        .hero {
+            display: flex;
+            flex: 1;
+            padding: 0 60px 40px 60px;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 5;
+            max-width: 480px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Georgia', serif;
+            /* Simula Slab Serif */
+            font-size: 3.2rem;
+            color: #222;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: -5px;
+            width: 120%;
+            height: 110%;
+            border: 5px solid var(--amarelo-detalhe);
+            border-radius: 50% 40% 50% 45% / 40% 50% 45% 50%;
+            transform: rotate(-3deg);
+            opacity: 0.8;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--cinza-texto);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .btn-cta {
+            background-color: var(--laranja);
+            color: var(--branco);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+        }
+
+        .hero-graphics {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .subject-img {
+            height: 100%;
+            max-height: 580px;
+            z-index: 6;
+            position: absolute;
+            margin-left: 650px;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.1));
+        }
+
+        .shape-blob {
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 650px;
+            height: 450px;
+            background-color: var(--cinza-fundo);
+            /* Cinza Claro de fundo conforme JSON */
+            border-radius: 50%;
+            z-index: 1;
+            transform: rotate(-10deg);
+        }
+
+        .shape-rect {
+            position: absolute;
+            bottom: 160px;
+            right: 280px;
+            width: 130px;
+            height: 90px;
+            background-color: var(--rosa-detalhe);
+            z-index: 2;
+        }
+
+        .shape-square-yellow {
+            position: absolute;
+            bottom: 220px;
+            right: 260px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--amarelo-detalhe);
+            z-index: 3;
+            border-radius: 6px;
+        }
+
+        .floating-icon {
+            position: absolute;
+            z-index: 5;
+            font-weight: 900;
+        }
+
+        .hashtag {
+            bottom: 100px;
+            right: 400px;
+            font-size: 90px;
+            color: var(--azul-royal);
+            opacity: 0.5;
+        }
+
+        .star {
+            top: 100px;
+            right: 50px;
+            font-size: 65px;
+            color: var(--rosa-detalhe);
+            transform: rotate(15deg);
+        }
+
+        .floating-icon.spiral {
+            bottom: 80px;
+            right: 80px;
+            width: 65px;
+            opacity: 0.6;
+        }
+
+        /* =========================================
+           SEÇÃO DA GALERIA
+           ========================================= */
+        .secao-galeria {
+            width: 100%;
+            max-width: 1080px;
+            margin-top: 60px;
+            margin-left: 10px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .titulo-galeria {
+            color: var(--laranja);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .grade-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            /* Ajustado para melhor distribuição de 6 fotos */
+            gap: 20px;
+        }
+
+        .foto-galeria {
+            width: 100%;
+            height: 220px;
+            /* Levemente mais alta para fotos mais imersivas */
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            background-color: var(--cinza-fundo);
+        }
+
+        .foto-galeria:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* =========================================
+           MODAL SUSPENSO (Janela da Foto Ampliada)
+           ========================================= */
+        .modal-foto {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .conteudo-modal {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .imagem-ampliada {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            animation: surgir 0.3s ease;
+        }
+
+        @keyframes surgir {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .botao-fechar {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--branco);
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .botao-fechar:hover {
+            color: var(--laranja);
+        }
+
+        .botao-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .botao-nav:hover {
+            background: var(--laranja);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .botao-voltar {
+            left: -60px;
+        }
+
+        .botao-avancar {
+            right: -60px;
+        }
+
+        @media (max-width: 768px) {
+            .botao-voltar {
+                left: 10px;
+            }
+
+            .botao-avancar {
+                right: 10px;
+            }
+
+            .botao-fechar {
+                right: 10px;
+                top: -50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+        <nav>
+
+            <div class="logo">
+                <img src="images/logo4.png" alt="Escola de Formação Integrada Dalit">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="aluno.html">Cadastro Alunos</a></li>
+                <li><a href="professor.html">Cadastro Professores</a></li>
+                <li><a href="diretoria.html">Cadastro Diretoria</a></li>
+                <li><a href="parceiro.html">Cadastro Parceiros</a></li>
+                <li><a href="#" onclick="abrirSobre(event)">Sobre nós</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Destrave seu <span class="highlight">potencial</span> de aprendizagem</h1>
+                <p>Descubra um mundo de conhecimento e alimente sua curiosidade com nossas experiências de aprendizagem
+                    envolventes e interativas.</p>
+                <a href="#" class="btn-cta" onclick="explore(event)">Explore nossos programas</a>
+            </div>
+
+            <div class="hero-graphics">
+                <div class="shape-blob"></div>
+                <div class="shape-rect"></div>
+                <div class="shape-square-yellow"></div>
+
+                <div class="floating-icon hashtag">#</div>
+                <div class="floating-icon star">★</div>
+
+                <svg class="floating-icon spiral" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,50 Q70,10 90,50 T50,90 T10,50 T50,10" fill="none" stroke="#2D46B9" stroke-width="5" />
+                </svg>
+            </div>
+
+            <img src="images/aluna.png" alt="Estudante sorrindo segurando pasta" class="subject-img">
+        </section>
+
+        <section class="secao-galeria">
+            <h2 class="titulo-galeria">Nossa Estrutura</h2>
+            <div class="grade-galeria">
+                <img src="images/Alunos estudando.jpeg" alt="Alunos estudando" class="foto-galeria"
+                    onclick="abrirModal(0)">
+                <img src="images/Sala de aula.jpeg" alt="Sala de aula" class="foto-galeria" onclick="abrirModal(1)">
+                <img src="images/Professora ensinando.jpeg" alt="Professora ensinando" class="foto-galeria"
+                    onclick="abrirModal(2)">
+                <img src="images/Campus.jpeg" alt="Campus" class="foto-galeria" onclick="abrirModal(3)">
+                <img src="images/Formatura e estudantes.jpeg" alt="Formatura e estudantes" class="foto-galeria"
+                    onclick="abrirModal(4)">
+                <img src="images/Biblioteca.jpeg" alt="Biblioteca" class="foto-galeria" onclick="abrirModal(5)">
+            </div>
+        </section>
+
+        <div id="modal-foto" class="modal-foto">
+            <div class="conteudo-modal">
+                <span class="botao-fechar" onclick="fecharModal()">&times;</span>
+                <button class="botao-nav botao-voltar" onclick="mudarFoto(-1)"><i
+                        class="fas fa-chevron-left"></i></button>
+                <img id="imagem-ampliada" class="imagem-ampliada" src="">
+                <button class="botao-nav botao-avancar" onclick="mudarFoto(1)"><i
+                        class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <p style="text-align: center;margin-bottom: 10px; font-size: 10px;">
+            Desenvolvido por @Equipe XoXoXoXoXo S.A. - 2026
+        </p>
+
+    </div>
+
+    <script>
+        let indiceAtual = 0;
+        const fotos = document.querySelectorAll('.foto-galeria');
+        const modal = document.getElementById('modal-foto');
+        const imgAmpliada = document.getElementById('imagem-ampliada');
+
+        // Abre a janela suspensa
+        function abrirModal(indice) {
+            indiceAtual = indice;
+            modal.style.display = "flex";
+            imgAmpliada.src = fotos[indice].src;
+        }
+
+        // Fecha a janela suspensa
+        function fecharModal() {
+            modal.style.display = "none";
+            imgAmpliada.src = "";
+        }
+
+        // Navega entre as fotos
+        function mudarFoto(passo) {
+            indiceAtual += passo;
+
+            // Loop para voltar à primeira ou ir para a última
+            if (indiceAtual >= fotos.length) {
+                indiceAtual = 0;
+            } else if (indiceAtual < 0) {
+                indiceAtual = fotos.length - 1;
+            }
+
+            imgAmpliada.src = fotos[indiceAtual].src;
+        }
+
+        // Fecha ao clicar fora da foto
+        modal.addEventListener('click', function (evento) {
+            if (evento.target === modal) {
+                fecharModal();
+            }
+        });
+
+        // Controle por teclado
+        document.addEventListener('keydown', function (evento) {
+            if (modal.style.display === "flex") {
+                if (evento.key === "ArrowLeft") mudarFoto(-1);
+                if (evento.key === "ArrowRight") mudarFoto(1);
+                if (evento.key === "Escape") fecharModal();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

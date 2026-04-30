@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola | DALIT | Parceiro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logo4.jpg">
+    <script src="https://unpkg.com/imask"></script>
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <header>
+            <img src="images/logo_parceiro.png" alt="Login SENAI">
+        </header>
+
+        <form onsubmit="event.preventDefault();">
+            <label>Nome:</label>
+            <div class="input-group">
+                <input type="text" id="nome" placeholder="Nome Completo" title="Nome Completo" required>
+            </div>
+
+            <label>Telefone/WhatsApp:</label>
+            <div class="input-group">
+                <input type="tel" id="telefone" placeholder="(00) 00000-0000" title="Telefone/WhatsApp" required>
+            </div>
+
+            <label>CNPJ:</label>
+            <div class="input-group">
+                <input type="text" id="cnpj" placeholder="00.000.000/0000-00" title="CNPJ" required>
+            </div>
+
+            <label>E-Mail:</label>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="seuemail@gmail.com" title="E-Mail" required>
+            </div>
+
+            <label>Senha:</label>
+            <div class="input-group">
+                <input type="password" id="senha" placeholder="******" maxlength="6" title="Máximo 6 Digitos" required>
+            </div>
+
+            <button type="submit" class="btn-signup" onclick="cadastroOK()">CADASTRAR</button>
+            <button type="submit" class="btn-signup-edit" onclick="editarOK()">EDITAR</button>
+            <button type="submit" class="btn-signup-delete" onclick="excluirOK()">EXCLUIR</button>
+        </form>
+
+        <div class="footer">
+            <p>
+                <a href="index.html"><i class="material-icons">home</i>Home</a>
+                <span class="divider">|</span>
+                <a href="diretoria.html"><i class="material-icons">business_center</i>Diretoria</a>
+                <span class="divider">|</span>
+                <a href="aluno.html"><i class="material-icons">school</i>Aluno</a>
+                <span class="divider">|</span>
+                <a href="professor.html"><i class="material-icons">badge</i>Professor</a>
+                <span class="divider">|</span>
+                <a href="parceiro.html"><i class="material-icons">handshake</i>Parceiro</a>
+                <span class="divider">|</span>
+                <a href="index.html"><i class="material-icons">logout</i>Sair</a>
+            </p>
+        </div>
+
+    </div>
+</body>
+
+</html>

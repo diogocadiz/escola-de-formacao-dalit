@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola | DALIT | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logo4.jpg">
+    <script src="https://unpkg.com/imask"></script>
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <header>
+            <img src="images/logo4.png" alt="Login SENAI"> <br><br>
+
+            <h1>Login</h1>
+
+        </header>
+
+        <form onsubmit="event.preventDefault();">
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="seuemail@gmail.com" title="E-Mail" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="senha" placeholder="******" maxlength="6" title="Máximo 6 Digitos" required>
+            </div>
+
+            <button type="submit" class="btn-signup" onclick="login()">LOGAR</button>
+
+        </form>
+
+        <div class="footer">
+            <p>
+                <a href="index.html">Home</a>
+            </p>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+{
+  "descricao_geral": "Conjunto de telas de interface de usuário (UI) para um aplicativo móvel de educação, apresentando um design moderno com paleta de cores em tons de azul, branco e detalhes em laranja.",
+  "estilo_visual": {
+    "paleta_de_cores": [
+      "#2D46B9 (Azul Royal)",
+      "#FFFFFF (Branco)",
+      "#FF5722 (Laranja Vibrante)",
+      "#F5F5F5 (Cinza Claro de fundo)"
+    ],
+    "tipografia": "Sans-serif, moderna e limpa",
+    "elementos_graficos": "Ícones lineares, botões arredondados, cards com sombras suaves e gradientes sutis."
+  },
+  "telas": [
+    {
+      "nome": "Splash Screen / Home",
+      "elementos": {
+        "icone": "Chapéu de graduação (capelo) estilizado em branco",
+        "titulo": "EDUCATION",
+        "subtitulo": "Mobile APP",
+        "descricao": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+        "botao_principal": "GET STARTED"
+      }
+    },
+    {
+      "nome": "Sign Up",
+      "campos_de_entrada": [
+        "Lorem Name",
+        "000 00 00 000 (Telefone)",
+        "Lorem Email",
+        "******** (Senha)"
+      ],
+      "opcoes": "Checkbox: Lorem ipsum dolor",
+      "botao_acao": "SIGN UP"
+    },
+    {
+      "nome": "Perfil do Usuário",
+      "elementos": {
+        "avatar": "Círculo com ícone de usuário",
+        "nome_usuario": "Lorem Name",
+        "menu_lista": [
+          "Lorem",
+          "Ipsum dolor",
+          "Sit amet",
+          "Lorem ipsum",
+          "Dolor"
+        ],
+        "botao_sair": "Log out"
+      }
+    },
+    {
+      "nome": "Lista de Cursos",
+      "secoes": [
+        "Filtros: Lorem, Ipsum, Sit amet",
+        "Cards de Curso: Cada card contém um ícone, título 'Lorem ipsum', descrição e barra de progresso."
+      ]
+    },
+    {
+      "nome": "Calendário / Agenda",
+      "elementos": {
+        "mes": "MARCH",
+        "visualizacao": "Grade mensal com datas numeradas",
+        "eventos_lista": [
+          {
+            "titulo": "Lorem ipsum 01",
+            "data": "02/03/2019"
+          },
+          {
+            "titulo": "Lorem ipsum 02",
+            "data": "02/03/2019"
+          }
+        ]
+      }
+    },
+    {
+      "nome": "Detalhes do Curso / Lições",
+      "cabecalho": "Ícone de átomo, título 'Lorem ipsum', 85 Lessons",
+      "lista_licoes": [
+        "01 Lorem ipsum - 2h 30min",
+        "02 Lorem ipsum - 2h 30min",
+        "03 Lorem ipsum - 2h 30min",
+        "04 Lorem ipsum - 2h 30min",
+        "05 Lorem ipsum - 2h 30min"
+      ]
+    },
+    {
+      "nome": "Player de Vídeo",
+      "controles": "Botão Play centralizado, barra de progresso, tempo decorrido/total",
+      "playlist_abaixo": "Mesma estrutura da lista de lições"
+    },
+    {
+      "nome": "Quiz / Questionário",
+      "pergunta": "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
+      "opcoes_resposta": [
+        "Lorem ipsum dolor sit amet lorem?",
+        "Ipsum dolor sit amet lorem?",
+        "Amet lorem ipsum dolor sit"
+      ],
+      "botao_proximo": "Lorem"
+    },
+    {
+      "nome": "Estatísticas / Analytics",
+      "graficos": [
+        "Gráfico de barras vertical mostrando performance semanal",
+        "Indicadores de porcentagem: 30% e 70%"
+      ],
+      "atividades_recentes": "Lista com ícones de carta, troféu e gráfico."
+    }
+  ],
+  "barra_de_navegacao_inferior": {
+    "icones": [
+      "Home",
+      "Pesquisar/Livros",
+      "Chapéu de Graduação (Ativo)",
+      "Sino de Notificação",
+      "Perfil"
+    ]
+  }
+}
